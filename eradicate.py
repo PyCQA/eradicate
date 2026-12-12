@@ -51,6 +51,7 @@ class Eradicator:
     WHITESPACE_HASH = ' \t\v\n#'
 
     DEFAULT_WHITELIST = (
+        r'^(?:>>>|\.\.\.)\s',  # doctest prompts
         r'pylint',
         r'pyright',
         r'noqa',

@@ -332,6 +332,20 @@ def foo():
 #     oops = x.ham
 """)))
 
+    def test_commented_out_code_line_numbers_with_doctest_prompts(self):
+        self.assertEqual(
+            [6, 7, 8],
+            list(eradicate.Eradicator().commented_out_code_line_numbers("""\
+# >>> for i in range(2):
+# ...     if i in (0, 1):
+# ...         print(i)
+# 0
+# 1
+# for i in range(2):
+#     print(i)
+# prompt = '>>> '
+""")))
+
     def test_filter_commented_out_code(self):
         self.assertEqual(
             """\
